@@ -8,14 +8,22 @@ A minimal full-stack starting point with a React client and an independent Node 
 | ---------- | ------------------------------------------ |
 | Web        | React, TypeScript, Vite, styled-components |
 | API        | Node, TypeScript, native HTTP server       |
-| Tooling    | npm workspaces, Prettier, Oxlint           |
+| Tooling    | npm workspaces, Prettier, Oxlint, Vitest   |
 | Containers | Docker Compose, Nginx                      |
+
+## Use this template
+
+1. Select **Use this template** on GitHub and create a new repository.
+2. Replace the repository name, README title, page metadata, and starter screen with the new product identity.
+3. Update the root package name if the project needs a distinct package identity. The private workspace names can remain `@project/web` and `@project/api`.
+4. Keep `@project/*` as the internal web import alias or replace it consistently in the TypeScript and Vite configurations.
 
 ## Start locally
 
-Requires Node 22.12 or newer.
+Requires Node 24 and npm 11. The repository includes `.nvmrc` for selecting the expected runtime.
 
 ```bash
+nvm use
 npm install
 npm run dev
 ```
@@ -37,6 +45,7 @@ Open `http://localhost:5173`. Nginx serves the built client and proxies `/api` r
 | `npm run dev`          | Run the web and API development servers   |
 | `npm run build`        | Build both workspaces                     |
 | `npm run typecheck`    | Type-check both workspaces                |
+| `npm test`             | Run API and React tests                   |
 | `npm run lint`         | Lint application code                     |
 | `npm run format`       | Format the repository                     |
 | `npm run format:check` | Verify formatting without writing changes |
@@ -56,3 +65,11 @@ compose.yaml
 ```
 
 Imports across web source directories use the `@project/*` alias rooted at `apps/web/src`.
+
+## Automation
+
+GitHub Actions verifies formatting, linting, types, tests, application builds, Compose configuration, and Docker images on pushes and pull requests. Dependabot checks npm, Docker, and GitHub Actions dependencies weekly.
+
+## License
+
+MIT
