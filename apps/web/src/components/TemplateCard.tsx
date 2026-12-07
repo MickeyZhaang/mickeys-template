@@ -1,6 +1,6 @@
-import styled from "styled-components";
-import type { ApiStatus } from "@project/client";
-import { theme } from "@project/themes";
+import styled from 'styled-components';
+import type { ApiStatus } from '@project/client';
+import { theme } from '@project/themes';
 
 export function TemplateCard({ apiStatus }: { apiStatus: ApiStatus }) {
   return (
@@ -49,10 +49,10 @@ const Status = styled.span<{ $status: ApiStatus }>`
   width: fit-content;
   padding: ${theme.space.sm} ${theme.space.md};
   color: ${({ $status }) =>
-    $status === "ready" ? theme.color.accent : theme.color.textMuted};
+    $status === 'ready' ? theme.color.accent : theme.color.textMuted};
   border: 1px solid
     ${({ $status }) =>
-      $status === "ready" ? theme.color.accent : theme.color.border};
+      $status === 'ready' ? theme.color.accent : theme.color.border};
   border-radius: ${theme.radius};
   font-size: 0.75rem;
   font-weight: 700;

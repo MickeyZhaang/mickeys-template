@@ -1,13 +1,13 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-import { TemplateCard } from "./TemplateCard";
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { TemplateCard } from './TemplateCard';
 
-describe("TemplateCard", () => {
+describe('TemplateCard', () => {
   afterEach(cleanup);
 
-  it("shows the API state", () => {
+  it('shows the API state', () => {
     render(<TemplateCard apiStatus="ready" />);
 
-    expect(screen.getByText("API ready")).toBeDefined();
+    expect(screen.getByText('API ready')).toBeDefined();
   });
 });

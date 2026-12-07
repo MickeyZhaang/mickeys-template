@@ -8,9 +8,9 @@ services:
     healthcheck:
       test:
         [
-          "CMD",
-          "node",
-          "-e",
+          'CMD',
+          'node',
+          '-e',
           "fetch('http://127.0.0.1:3000/api/health').then(response => { if (!response.ok) process.exit(1) }).catch(() => process.exit(1))",
         ]
       interval: 5s
@@ -25,4 +25,4 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "5173:80"
+      - '5173:80'

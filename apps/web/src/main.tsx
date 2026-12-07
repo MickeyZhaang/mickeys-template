@@ -1,10 +1,10 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { App } from "@project/app/App";
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { App } from '@project/app/App';
 
-const root = document.getElementById("root");
+const root = document.getElementById('root');
 
-if (!root) throw new Error("Root element is missing");
+if (!root) throw new Error('Root element is missing');
 
 createRoot(root).render(
   <StrictMode>

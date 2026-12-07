@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import { useApiStatus } from "@project/client";
-import { TemplateCard } from "@project/components/TemplateCard";
-import { GlobalStyle, theme } from "@project/themes";
+import styled from 'styled-components';
+import { useApiStatus } from '@project/client';
+import { TemplateCard } from '@project/components/TemplateCard';
+import { GlobalStyle, theme } from '@project/themes';
 
 export function App() {
   const apiStatus = useApiStatus();
