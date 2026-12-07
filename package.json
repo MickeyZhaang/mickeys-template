@@ -1,18 +1,19 @@
 {
-  "name": "mickeys-template",
+  "name": "project",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=24 <25"
   },
+  "packageManager": "npm@11.21.3",
   "workspaces": [
     "apps/*"
   ],
   "scripts": {
     "dev": "concurrently --names web,api --prefix-colors green,blue \"npm run dev:web\" \"npm run dev:api\"",
-    "dev:web": "npm run dev --workspace @mickey/web",
-    "dev:api": "npm run dev --workspace @mickey/api",
+    "dev:web": "npm run dev --workspace @project/web",
+    "dev:api": "npm run dev --workspace @project/api",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",

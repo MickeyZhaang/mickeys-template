@@ -8,7 +8,7 @@ COPY apps/web/package.json apps/web/package.json
 RUN npm ci
 
 COPY apps/api apps/api
-RUN npm run build --workspace @mickey/api
+RUN npm run build --workspace @project/api
 
 FROM node:24-alpine
 

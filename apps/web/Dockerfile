@@ -8,7 +8,7 @@ COPY apps/web/package.json apps/web/package.json
 RUN npm ci
 
 COPY apps/web apps/web
-RUN npm run build --workspace @mickey/web
+RUN npm run build --workspace @project/web
 
 FROM nginx:alpine
 
