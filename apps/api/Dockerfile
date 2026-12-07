@@ -1,4 +1,4 @@
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ RUN npm ci
 COPY apps/api apps/api
 RUN npm run build --workspace @project/api
 
-FROM node:24-alpine
+FROM node:25-alpine
 
 ENV NODE_ENV=production
 ENV PORT=3000
