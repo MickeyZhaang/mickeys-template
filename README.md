@@ -46,6 +46,13 @@ Open `http://localhost:5173`. Nginx serves the built client and proxies `/api` r
 ```text
 apps/
   api/  Node API
-  web/  React application
+  web/
+    src/
+      app/         Application composition
+      client/      Client-server communication and state
+      components/  Reusable React components
+      themes/      Barrel-exported visual system
 compose.yaml
 ```
+
+Imports across web source directories use the `@project/*` alias rooted at `apps/web/src`.
