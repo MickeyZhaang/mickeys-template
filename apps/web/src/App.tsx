@@ -1,7 +1,29 @@
+import { useEffect, useState } from "react";
 import styled, { createGlobalStyle } from "styled-components";
 import { theme } from "./theme";
 
+type ApiStatus = "checking" | "ready" | "unavailable";
+
 export function App() {
+  const [apiStatus, setApiStatus] = useState<ApiStatus>("checking");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("/api/health", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("API unavailable");
+        setApiStatus("ready");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+        setApiStatus("unavailable");
+      });
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <Page>
       <GlobalStyle />
@@ -11,6 +33,7 @@ export function App() {
         <Description>
           React, TypeScript, Vite, and a clean boundary for the API.
         </Description>
+        <Status $status={apiStatus}>API {apiStatus}</Status>
       </Card>
     </Page>
   );
@@ -71,4 +94,19 @@ const Description = styled.p`
   color: ${theme.color.textMuted};
   font-size: 1rem;
   line-height: 1.5;
+`;
+
+const Status = styled.span<{ $status: ApiStatus }>`
+  width: fit-content;
+  padding: ${theme.space.sm} ${theme.space.md};
+  color: ${({ $status }) =>
+    $status === "ready" ? theme.color.accent : theme.color.textMuted};
+  border: 1px solid
+    ${({ $status }) =>
+      $status === "ready" ? theme.color.accent : theme.color.border};
+  border-radius: ${theme.radius};
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 `;

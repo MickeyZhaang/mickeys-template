@@ -7,14 +7,17 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace @mickey/web",
-    "build": "npm run build --workspace @mickey/web",
-    "typecheck": "npm run typecheck --workspace @mickey/web",
+    "dev": "concurrently --names web,api --prefix-colors green,blue \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @mickey/web",
+    "dev:api": "npm run dev --workspace @mickey/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "oxlint apps"
   },
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "oxlint": "^1.97.0",
     "prettier": "^3.10.2"
   }

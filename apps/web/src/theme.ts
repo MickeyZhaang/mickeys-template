@@ -11,6 +11,7 @@ export const theme = {
     sans: "Inter, ui-sans-serif, system-ui, sans-serif",
   },
   space: {
+    sm: "8px",
     md: "12px",
     xl: "20px",
     xxl: "24px",
