@@ -1,0 +1,21 @@
+{
+  "name": "mickeys-template",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @mickey/web",
+    "build": "npm run build --workspace @mickey/web",
+    "typecheck": "npm run typecheck --workspace @mickey/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "oxlint apps"
+  },
+  "devDependencies": {
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.2"
+  }
+}
